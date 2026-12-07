@@ -1,4 +1,4 @@
-// Shared FCM Guard logic used by both :app (Shizuku) and :lite (targetSdk 22, no Shizuku).
+// Shared FCM Guard logic used by the app's direct-write and Shizuku fallback paths.
 plugins {
     id("com.android.library")
     id("org.jetbrains.kotlin.android")
@@ -7,6 +7,7 @@ plugins {
 android {
     namespace = "com.local.notiguard.fcmcore"
     compileSdk = 35
+    buildToolsVersion = "35.0.1"
 
     defaultConfig {
         minSdk = 23

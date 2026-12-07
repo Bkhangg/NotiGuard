@@ -8,10 +8,8 @@ import android.os.Build
  * First-run setup state and the notification-permission gate.
  *
  * Why the gate: on Android 13+ a legacy app (targetSdk ≤ 32) that creates its first notification
- * channel gets the system "Allow notifications?" prompt, and because NotiGuard targets SDK 22,
- * granting it there makes PermissionController kill the app ("legacy apps are restarted on app-op
- * change"). So NotiGuard never creates the channel until notifications were turned on from the
- * Settings page (which does not kill the app), or the channel already exists.
+ * channel gets the system "Allow notifications?" prompt. NotiGuard waits until notifications
+ * were turned on from the Settings page or the channel already exists before creating it.
  */
 object Permissions {
 

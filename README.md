@@ -1,5 +1,7 @@
 # NotiGuard
 
+> **Credit:** Based on [NotiGuard](https://github.com/Liuchijang/NotiGuard) by **Liuchijang** (`liujang`, MIT License). This fork updates `targetSdk` to 24 (keeping `minSdk` 26) so it can be installed on Android 8–16 without bypassing low-target-SDK install blocks.
+
 Fix delayed notifications on Xiaomi HyperOS China ROM. **FCM Guard** keeps GMS unrestricted,
 plus toggleable background tweaks via [Shizuku](https://shizuku.rikka.app/).
 
@@ -36,9 +38,12 @@ loses its FCM connection and push notifications arrive late or not at all.
 - Shizuku for tweaks and fixes. FCM Guard, the no-restrict list editor and part of the app check
   work without it.
 
-The app targets **SDK 22** on purpose: legacy target apps get `WRITE_SETTINGS` on install and can write
-the non-public vendor key without root. Do not raise `targetSdk`. Xiaomi China ROMs install it
-directly. Stock Android 14+ needs `adb install --bypass-low-target-sdk-block`.
+The app targets **SDK 24** so it can be installed on Android 15 and newer; Android 15 blocks
+installation of apps targeting below 24. The minimum OS remains Android 8.0 (API 26). Because the
+app no longer uses the legacy target-22 permission grant, grant **Modify system settings** in the
+first-run setup for FCM Guard's direct-write path. HyperOS may still reject this private vendor
+setting; Shizuku remains the fallback. Notification access and persistent-service setup are guided
+from the app.
 
 ## Build
 
@@ -48,8 +53,7 @@ Requires JDK 17+ and Android SDK 35. Create `local.properties` with `sdk.dir=<pa
 ./gradlew :fcmcore:testDebugUnitTest :app:assembleDebug
 ```
 
-The APK is written to `app/build/outputs/apk/debug/`. AGP warns that minSdk (26) > targetSdk (22).
-This is expected.
+The APK is written to `app/build/outputs/apk/debug/`.
 
 ## Project layout
 
@@ -62,6 +66,7 @@ This is expected.
 
 ## Credits
 
-FCM Guard is ported from [FCMGuard-HyperOS](https://github.com/ReedGAOOO/FCMGuard-HyperOS)
+- Original **NotiGuard** project: [Liuchijang/NotiGuard](https://github.com/Liuchijang/NotiGuard) by **Liuchijang** (`liujang`, MIT License).
+- FCM Guard is ported from [FCMGuard-HyperOS](https://github.com/ReedGAOOO/FCMGuard-HyperOS)
 (MIT, © Yijie Gao). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The original idea comes
 from [hyperos-fcm-fix](https://github.com/dingwen07/hyperos-fcm-fix).

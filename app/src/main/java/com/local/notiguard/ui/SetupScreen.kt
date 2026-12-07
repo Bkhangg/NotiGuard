@@ -33,10 +33,8 @@ import com.local.notiguard.tr
 import com.local.notiguard.ui.theme.LocalStatusColors
 
 /**
- * First-run setup in the app's own Nothing style. Every permission is granted on its system
- * settings page instead of a system prompt over the app: for this targetSdk-22 app Android kills
- * the process after a grant made in its permission dialog (see [com.local.notiguard.Permissions]).
- * State is re-read when the user comes back ([MainViewModel.onResume]).
+ * First-run setup in the app's own Nothing style. Permissions are granted on their system settings
+ * pages and state is re-read when the user comes back ([MainViewModel.onResume]).
  */
 @Composable
 fun SetupScreen(vm: MainViewModel) {

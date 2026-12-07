@@ -9,7 +9,7 @@
     <!-- Shizuku permission (granted by the Shizuku manager app). -->
     <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
 
-    <!-- FCM Guard: writes MILLET_NO_RESTRICT_APP directly (granted at install for targetSdk 22)
+    <!-- FCM Guard: writes MILLET_NO_RESTRICT_APP after the user grants Modify system settings,
          and watches it in the background. -->
     <uses-permission android:name="android.permission.WRITE_SETTINGS" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -33,7 +33,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.NotiGuard">
 
-        <!-- targetSdk 22 apps get letterboxed on tall screens; opt back into modern aspect ratios. -->
+        <!-- Opt into modern aspect ratios on tall screens. -->
         <meta-data
             android:name="android.max_aspect"
             android:value="3.0" />

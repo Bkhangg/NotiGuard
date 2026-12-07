@@ -16,23 +16,21 @@ val localProps = Properties().apply {
 android {
     namespace = "com.local.notiguard"
     compileSdk = 35
+    buildToolsVersion = "35.0.1"
 
     defaultConfig {
         applicationId = "com.local.notiguard"
         minSdk = 26
-        // targetSdk 22 is intentional and must not be raised (same trick as FCMGuard-HyperOS):
-        // legacy-target apps get WRITE_SETTINGS at install and may write the *non-public*
-        // Settings.System key MILLET_NO_RESTRICT_APP, so FCM Guard works without Shizuku.
-        // Stock Android 14+ blocks installing target < 23 (adb install --bypass-low-target-sdk-block);
-        // Xiaomi's China ROM installs it directly.
-        @Suppress("ExpiredTargetSdkVersion")
-        targetSdk = 22
-        versionCode = 3
-        versionName = "2.1"
+        // API 24 is the minimum installable target on Android 15+.
+        // FCM Guard's direct write uses the existing Modify system settings grant flow;
+        // Shizuku remains the fallback when HyperOS rejects the vendor-only setting.
+        targetSdk = 24
+        versionCode = 4
+        versionName = "2.2"
     }
 
     lint {
-        disable += setOf("ExpiredTargetSdkVersion", "OldTargetApi")
+        disable += setOf("OldTargetApi")
         checkReleaseBuilds = false
     }
 

@@ -13,10 +13,9 @@ import kotlinx.coroutines.sync.withLock
 /**
  * FCM Guard — the core of FCMGuard-HyperOS (ReedGAOOO, MIT) inside NotiGuard.
  *
- * Primary path needs **no Shizuku**: the app targets SDK 22 (see app/build.gradle.kts), so
- * it holds WRITE_SETTINGS via the legacy path and may write the non-public key
- * [FcmList.KEY] directly. If the ROM rejects that write and Shizuku is running, the same
- * value is written through `settings put system` as the shell uid instead.
+ * Primary path needs no Shizuku after the user grants Modify system settings: the app writes
+ * the non-public key [FcmList.KEY] directly. If the ROM rejects that write and Shizuku is
+ * running, the same value is written through `settings put system` as the shell uid instead.
  */
 object FcmGuard {
 

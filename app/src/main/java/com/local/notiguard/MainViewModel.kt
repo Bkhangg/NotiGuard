@@ -242,8 +242,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun readShell(cmd: String): String? = ShizukuManager.exec(cmd).takeIf { it.ok }?.output
 
     /**
-     * `settings get <global|secure|system> <key>` answered through the Settings provider, which any
-     * app may read (this one targets SDK 22, so hidden keys are readable too). Unset prints "null"
+     * `settings get <global|secure|system> <key>` answered through the Settings provider. Vendor
+     * keys such as MILLET_NO_RESTRICT_APP are not framework-declared keys. Unset prints "null"
      * like the shell does. Any other command (dumpsys, appops…) is unreadable without Shizuku → null.
      */
     private fun readSettingLocal(cmd: String): String? {

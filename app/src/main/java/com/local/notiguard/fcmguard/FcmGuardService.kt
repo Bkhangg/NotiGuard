@@ -34,8 +34,8 @@ import kotlinx.coroutines.launch
  * Event-driven: one ContentObserver on that exact key (400 ms debounce) plus an in-process
  * 30-minute fallback — no AlarmManager / WakeLock, so a sleeping phone is not woken.
  * Execution mode follows [com.local.notiguard.fcmcore.FcmGuardPrefs.persistentNotification]:
- * foreground with a silent notification, or a quiet background service (allowed because the
- * app targets SDK 22).
+ * foreground with a silent notification, or a quiet background service under the legacy-service
+ * behavior of the app's target API level.
  */
 class FcmGuardService : Service() {
 
